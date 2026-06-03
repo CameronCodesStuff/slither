@@ -21,378 +21,97 @@
     --border: rgba(59,130,246,0.3);
   }
 
-  body {
-    background: var(--dark);
-    color: white;
-    font-family: 'Share Tech Mono', monospace;
-    overflow: hidden;
-    height: 100vh;
-    width: 100vw;
-  }
-
-  canvas {
-    display: block;
-    position: absolute;
-    top: 0; left: 0;
-  }
+  body { background: var(--dark); color: white; font-family: 'Share Tech Mono', monospace; overflow: hidden; height: 100vh; width: 100vw; }
+  canvas { display: block; position: absolute; top: 0; left: 0; }
 
   #menu {
-    position: absolute;
-    inset: 0;
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: radial-gradient(ellipse at 50% 38%, #050d2a 0%, #03050f 70%);
-    z-index: 100;
+    position: absolute; inset: 0; display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+    background: radial-gradient(ellipse at 50% 38%, #050d2a 0%, #03050f 70%); z-index: 100;
   }
-
   #menu::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background-image:
-      linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
-    background-size: 44px 44px;
-    pointer-events: none;
+    content: ''; position: absolute; inset: 0;
+    background-image: linear-gradient(rgba(59,130,246,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(59,130,246,0.04) 1px, transparent 1px);
+    background-size: 44px 44px; pointer-events: none;
   }
-
   #menu::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.06) 0%, transparent 65%);
-    pointer-events: none;
+    content: ''; position: absolute; inset: 0;
+    background: radial-gradient(ellipse at 50% 50%, rgba(59,130,246,0.06) 0%, transparent 65%); pointer-events: none;
   }
 
   .menu-title {
-    font-family: 'Orbitron', monospace;
-    font-size: clamp(2.4rem, 7.5vw, 4.8rem);
-    font-weight: 900;
-    letter-spacing: 0.12em;
+    font-family: 'Orbitron', monospace; font-size: clamp(2.4rem, 7.5vw, 4.8rem); font-weight: 900; letter-spacing: 0.12em;
     background: linear-gradient(135deg, var(--accent-bright), var(--neon-cyan), var(--neon-violet));
-    -webkit-background-clip: text;
-    -webkit-text-fill-color: transparent;
-    background-clip: text;
-    margin-bottom: 0.15em;
-    animation: titlePulse 3s ease-in-out infinite;
-    position: relative;
-    z-index: 1;
+    -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;
+    margin-bottom: 0.15em; animation: titlePulse 3s ease-in-out infinite; position: relative; z-index: 1;
   }
-
-  .menu-subtitle {
-    font-size: 0.8rem;
-    color: rgba(96,165,250,0.5);
-    letter-spacing: 0.5em;
-    text-transform: uppercase;
-    margin-bottom: 3rem;
-    position: relative;
-    z-index: 1;
-  }
+  .menu-subtitle { font-size: 0.8rem; color: rgba(96,165,250,0.5); letter-spacing: 0.5em; text-transform: uppercase; margin-bottom: 3rem; position: relative; z-index: 1; }
 
   @keyframes titlePulse {
     0%, 100% { filter: brightness(1) drop-shadow(0 0 18px rgba(59,130,246,0.5)); }
     50% { filter: brightness(1.2) drop-shadow(0 0 38px rgba(96,165,250,0.8)); }
   }
 
-  .menu-form {
-    display: flex;
-    flex-direction: column;
-    gap: 1rem;
-    align-items: center;
-    position: relative;
-    z-index: 1;
-  }
+  .menu-form { display: flex; flex-direction: column; gap: 1rem; align-items: center; position: relative; z-index: 1; }
 
   .name-input {
-    background: rgba(59,130,246,0.05);
-    border: 1px solid var(--border);
-    color: var(--accent-bright);
-    font-family: 'Orbitron', monospace;
-    font-size: 1.05rem;
-    letter-spacing: 0.1em;
-    padding: 0.8rem 1.5rem;
-    outline: none;
-    width: 280px;
-    text-align: center;
-    transition: all 0.3s;
+    background: rgba(59,130,246,0.05); border: 1px solid var(--border); color: var(--accent-bright);
+    font-family: 'Orbitron', monospace; font-size: 1.05rem; letter-spacing: 0.1em;
+    padding: 0.8rem 1.5rem; outline: none; width: 280px; text-align: center; transition: all 0.3s;
   }
-
   .name-input::placeholder { color: rgba(96,165,250,0.25); }
-
-  .name-input:focus {
-    border-color: var(--accent-bright);
-    background: rgba(59,130,246,0.1);
-    box-shadow: 0 0 22px rgba(59,130,246,0.25);
-  }
+  .name-input:focus { border-color: var(--accent-bright); background: rgba(59,130,246,0.1); box-shadow: 0 0 22px rgba(59,130,246,0.25); }
 
   .play-btn {
-    background: transparent;
-    border: 2px solid var(--accent);
-    color: var(--accent-bright);
-    font-family: 'Orbitron', monospace;
-    font-size: 1rem;
-    font-weight: 700;
-    letter-spacing: 0.3em;
-    padding: 0.8rem 3rem;
-    cursor: pointer;
-    transition: all 0.3s;
-    text-transform: uppercase;
-    position: relative;
-    overflow: hidden;
+    background: transparent; border: 2px solid var(--accent); color: var(--accent-bright);
+    font-family: 'Orbitron', monospace; font-size: 1rem; font-weight: 700; letter-spacing: 0.3em;
+    padding: 0.8rem 3rem; cursor: pointer; transition: all 0.3s; text-transform: uppercase; position: relative; overflow: hidden;
   }
-
-  .play-btn::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    background: var(--accent);
-    transform: translateX(-100%);
-    transition: transform 0.3s;
-    z-index: -1;
-  }
-
-  .play-btn:hover {
-    color: #fff;
-    box-shadow: 0 0 32px rgba(59,130,246,0.55);
-  }
-
+  .play-btn::before { content: ''; position: absolute; inset: 0; background: var(--accent); transform: translateX(-100%); transition: transform 0.3s; z-index: -1; }
+  .play-btn:hover { color: #fff; box-shadow: 0 0 32px rgba(59,130,246,0.55); }
   .play-btn:hover::before { transform: translateX(0); }
 
-  .color-picker-row {
-    display: flex;
-    gap: 0.5rem;
-    align-items: center;
-  }
+  .color-picker-row { display: flex; gap: 0.5rem; align-items: center; }
+  .color-label { font-size: 0.68rem; color: rgba(255,255,255,0.35); letter-spacing: 0.2em; margin-right: 0.4rem; }
+  .color-swatch { width: 28px; height: 28px; border-radius: 50%; cursor: pointer; border: 2px solid transparent; transition: all 0.2s; }
+  .color-swatch:hover, .color-swatch.selected { border-color: white; transform: scale(1.2); box-shadow: 0 0 10px currentColor; }
 
-  .color-label {
-    font-size: 0.68rem;
-    color: rgba(255,255,255,0.35);
-    letter-spacing: 0.2em;
-    margin-right: 0.4rem;
-  }
+  .menu-hint { margin-top: 2rem; font-size: 0.63rem; color: rgba(255,255,255,0.18); letter-spacing: 0.2em; text-align: center; line-height: 2; position: relative; z-index: 1; }
 
-  .color-swatch {
-    width: 28px; height: 28px;
-    border-radius: 50%;
-    cursor: pointer;
-    border: 2px solid transparent;
-    transition: all 0.2s;
-  }
+  #hud { position: absolute; inset: 0; pointer-events: none; z-index: 10; display: none; }
 
-  .color-swatch:hover, .color-swatch.selected {
-    border-color: white;
-    transform: scale(1.2);
-    box-shadow: 0 0 10px currentColor;
-  }
-
-  .menu-hint {
-    margin-top: 2rem;
-    font-size: 0.63rem;
-    color: rgba(255,255,255,0.18);
-    letter-spacing: 0.2em;
-    text-align: center;
-    line-height: 2;
-    position: relative;
-    z-index: 1;
-  }
-
-  #hud {
-    position: absolute;
-    inset: 0;
-    pointer-events: none;
-    z-index: 10;
-    display: none;
-  }
-
-  #leaderboard {
-    position: absolute;
-    top: 1rem; right: 1rem;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 0.8rem 1rem;
-    min-width: 180px;
-    backdrop-filter: blur(10px);
-  }
-
-  .lb-title {
-    font-family: 'Orbitron', monospace;
-    font-size: 0.58rem;
-    color: var(--accent-bright);
-    letter-spacing: 0.3em;
-    margin-bottom: 0.6rem;
-    text-align: center;
-  }
-
-  .lb-entry {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.72rem;
-    padding: 0.15rem 0;
-    color: rgba(255,255,255,0.65);
-  }
-
+  #leaderboard { position: absolute; top: 1rem; right: 1rem; background: var(--panel); border: 1px solid var(--border); padding: 0.8rem 1rem; min-width: 180px; backdrop-filter: blur(10px); }
+  .lb-title { font-family: 'Orbitron', monospace; font-size: 0.58rem; color: var(--accent-bright); letter-spacing: 0.3em; margin-bottom: 0.6rem; text-align: center; }
+  .lb-entry { display: flex; justify-content: space-between; font-size: 0.72rem; padding: 0.15rem 0; color: rgba(255,255,255,0.65); }
   .lb-entry.you { color: var(--accent-bright); }
-
-  .lb-rank {
-    color: rgba(255,255,255,0.25);
-    margin-right: 0.5rem;
-    min-width: 16px;
-  }
-
+  .lb-rank { color: rgba(255,255,255,0.25); margin-right: 0.5rem; min-width: 16px; }
   .lb-name { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
   .lb-score { color: var(--neon-cyan); margin-left: 0.5rem; }
 
-  #score-panel {
-    position: absolute;
-    bottom: 1.2rem; left: 50%;
-    transform: translateX(-50%);
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 0.5rem 1.5rem;
-    text-align: center;
-    backdrop-filter: blur(10px);
-  }
+  #score-panel { position: absolute; bottom: 1.2rem; left: 50%; transform: translateX(-50%); background: var(--panel); border: 1px solid var(--border); padding: 0.5rem 1.5rem; text-align: center; backdrop-filter: blur(10px); }
+  .score-label { font-size: 0.52rem; color: rgba(255,255,255,0.28); letter-spacing: 0.4em; }
+  .score-val { font-family: 'Orbitron', monospace; font-size: 1.4rem; color: var(--accent-bright); font-weight: 700; }
 
-  .score-label {
-    font-size: 0.52rem;
-    color: rgba(255,255,255,0.28);
-    letter-spacing: 0.4em;
-  }
+  #boost-indicator { position: absolute; bottom: 1.2rem; left: 1rem; background: var(--panel); border: 1px solid var(--border); padding: 0.5rem 0.8rem; backdrop-filter: blur(10px); }
+  .boost-label { font-size: 0.52rem; color: rgba(255,255,255,0.28); letter-spacing: 0.3em; margin-bottom: 0.3rem; }
+  .boost-bar-bg { width: 80px; height: 6px; background: rgba(255,255,255,0.08); }
+  .boost-bar-fill { height: 100%; background: linear-gradient(90deg, var(--accent), var(--neon-cyan)); transition: width 0.1s; width: 100%; }
 
-  .score-val {
-    font-family: 'Orbitron', monospace;
-    font-size: 1.4rem;
-    color: var(--accent-bright);
-    font-weight: 700;
-  }
-
-  #boost-indicator {
-    position: absolute;
-    bottom: 1.2rem; left: 1rem;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    padding: 0.5rem 0.8rem;
-    backdrop-filter: blur(10px);
-  }
-
-  .boost-label {
-    font-size: 0.52rem;
-    color: rgba(255,255,255,0.28);
-    letter-spacing: 0.3em;
-    margin-bottom: 0.3rem;
-  }
-
-  .boost-bar-bg {
-    width: 80px; height: 6px;
-    background: rgba(255,255,255,0.08);
-  }
-
-  .boost-bar-fill {
-    height: 100%;
-    background: linear-gradient(90deg, var(--accent), var(--neon-cyan));
-    transition: width 0.1s;
-    width: 100%;
-  }
-
-  #death-screen {
-    position: absolute;
-    inset: 0;
-    display: none;
-    flex-direction: column;
-    align-items: center;
-    justify-content: center;
-    background: rgba(0,0,8,0.88);
-    z-index: 200;
-    backdrop-filter: blur(5px);
-  }
-
-  .death-title {
-    font-family: 'Orbitron', monospace;
-    font-size: 3rem;
-    font-weight: 900;
-    color: var(--danger);
-    letter-spacing: 0.2em;
-    text-shadow: 0 0 40px rgba(244,63,94,0.8);
-    margin-bottom: 0.5rem;
-    animation: flashDeath 0.5s ease-out;
-  }
-
-  @keyframes flashDeath {
-    0% { transform: scale(1.5); opacity: 0; }
-    100% { transform: scale(1); opacity: 1; }
-  }
-
-  .death-score {
-    font-size: 0.95rem;
-    color: rgba(255,255,255,0.45);
-    letter-spacing: 0.3em;
-    margin-bottom: 2rem;
-  }
-
+  #death-screen { position: absolute; inset: 0; display: none; flex-direction: column; align-items: center; justify-content: center; background: rgba(0,0,8,0.88); z-index: 200; backdrop-filter: blur(5px); }
+  .death-title { font-family: 'Orbitron', monospace; font-size: 3rem; font-weight: 900; color: var(--danger); letter-spacing: 0.2em; text-shadow: 0 0 40px rgba(244,63,94,0.8); margin-bottom: 0.5rem; animation: flashDeath 0.5s ease-out; }
+  @keyframes flashDeath { 0% { transform: scale(1.5); opacity: 0; } 100% { transform: scale(1); opacity: 1; } }
+  .death-score { font-size: 0.95rem; color: rgba(255,255,255,0.45); letter-spacing: 0.3em; margin-bottom: 2rem; }
   .death-score span { color: var(--accent-bright); font-family: 'Orbitron', monospace; }
+  .respawn-btn { background: transparent; border: 2px solid var(--danger); color: var(--danger); font-family: 'Orbitron', monospace; font-size: 0.85rem; font-weight: 700; letter-spacing: 0.3em; padding: 0.7rem 2.5rem; cursor: pointer; transition: all 0.3s; text-transform: uppercase; }
+  .respawn-btn:hover { background: var(--danger); color: #fff; box-shadow: 0 0 30px rgba(244,63,94,0.5); }
 
-  .respawn-btn {
-    background: transparent;
-    border: 2px solid var(--danger);
-    color: var(--danger);
-    font-family: 'Orbitron', monospace;
-    font-size: 0.85rem;
-    font-weight: 700;
-    letter-spacing: 0.3em;
-    padding: 0.7rem 2.5rem;
-    cursor: pointer;
-    transition: all 0.3s;
-    text-transform: uppercase;
-  }
-
-  .respawn-btn:hover {
-    background: var(--danger);
-    color: #fff;
-    box-shadow: 0 0 30px rgba(244,63,94,0.5);
-  }
-
-  #ping-dot {
-    position: absolute;
-    top: 1rem; left: 1rem;
-    display: flex;
-    align-items: center;
-    gap: 0.4rem;
-    font-size: 0.58rem;
-    color: rgba(255,255,255,0.18);
-  }
-
-  .dot {
-    width: 6px; height: 6px;
-    border-radius: 50%;
-    background: var(--accent-bright);
-    animation: blink 2s infinite;
-  }
-
+  #ping-dot { position: absolute; top: 1rem; left: 1rem; display: flex; align-items: center; gap: 0.4rem; font-size: 0.58rem; color: rgba(255,255,255,0.18); }
+  .dot { width: 6px; height: 6px; border-radius: 50%; background: var(--accent-bright); animation: blink 2s infinite; }
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
 
-  #minimap {
-    position: absolute;
-    bottom: 1.2rem; right: 1rem;
-    background: var(--panel);
-    border: 1px solid var(--border);
-    backdrop-filter: blur(10px);
-    padding: 6px;
-  }
-
-  #minimap canvas {
-    display: block;
-    position: static;
-  }
-
-  .minimap-label {
-    font-size: 0.5rem;
-    color: rgba(96,165,250,0.4);
-    letter-spacing: 0.3em;
-    text-align: center;
-    margin-bottom: 4px;
-  }
+  #minimap { position: absolute; bottom: 1.2rem; right: 1rem; background: var(--panel); border: 1px solid var(--border); backdrop-filter: blur(10px); padding: 6px; }
+  #minimap canvas { display: block; position: static; }
+  .minimap-label { font-size: 0.5rem; color: rgba(96,165,250,0.4); letter-spacing: 0.3em; text-align: center; margin-bottom: 4px; }
 </style>
 </head>
 <body>
@@ -402,16 +121,11 @@
   <div class="menu-subtitle">Real-time Multiplayer</div>
   <div class="menu-form">
     <input class="name-input" id="nameInput" maxlength="16" placeholder="ENTER YOUR NAME" autocomplete="off" spellcheck="false">
-    <div class="color-picker-row">
-      <span class="color-label">COLOR</span>
-    </div>
+    <div class="color-picker-row"><span class="color-label">COLOR</span></div>
     <div class="color-picker-row" id="colorPicker"></div>
     <button class="play-btn" id="playBtn">PLAY NOW</button>
   </div>
-  <div class="menu-hint">
-    MOUSE → STEER &nbsp;|&nbsp; CLICK / SPACE → BOOST<br>
-    EAT FOOD TO GROW &nbsp;|&nbsp; AVOID OTHER SNAKES
-  </div>
+  <div class="menu-hint">MOUSE → STEER &nbsp;|&nbsp; CLICK / SPACE → BOOST<br>EAT FOOD TO GROW &nbsp;|&nbsp; AVOID OTHER SNAKES</div>
 </div>
 
 <canvas id="gameCanvas"></canvas>
@@ -445,8 +159,8 @@
 <script type="module">
 import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
 import {
-  getDatabase, ref, set, onValue, onChildRemoved,
-  onChildChanged, onChildAdded, remove, update, onDisconnect
+  getDatabase, ref, set, onChildRemoved, onChildChanged,
+  onChildAdded, remove, update, onDisconnect, get
 } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
 
 const firebaseConfig = {
@@ -473,6 +187,8 @@ const HEAD_RADIUS = 11;
 const BODY_RADIUS = 9;
 const SYNC_INTERVAL = 80;
 const INTERP_SPEED = 0.18;
+const MAX_DEATH_ORBS = 80;
+const DEATH_ORB_VALUE = 3;
 
 const COLORS = [
   { head:'#60a5fa', body:'#2563eb' },
@@ -507,28 +223,25 @@ function seededRand(seed) {
 
 function generateFood() {
   const rand = seededRand(FOOD_SEED);
-  const food = [];
   const foodColors = ['#60a5fa','#22d3ee','#818cf8','#f472b6','#34d399','#fb923c','#facc15'];
+  const food = [];
   for (let i = 0; i < FOOD_COUNT; i++) {
-    food.push({
-      id: i,
-      x: rand() * MAP_W,
-      y: rand() * MAP_H,
-      r: 5 + rand() * 4,
-      color: foodColors[Math.floor(rand() * foodColors.length)],
-      eaten: false
-    });
+    food.push({ id: i, x: rand() * MAP_W, y: rand() * MAP_H, r: 5 + rand() * 4, color: foodColors[Math.floor(rand() * foodColors.length)], eaten: false });
   }
   return food;
 }
 let food = generateFood();
 
-let eatenFood = new Set();
+// Eaten regular food — use child listeners for minimal bandwidth
+const eatenFood = new Set();
 const eatenFoodRef = ref(db, 'eaten_food');
-onValue(eatenFoodRef, snap => {
-  const data = snap.val();
-  eatenFood = data ? new Set(Object.keys(data).map(Number)) : new Set();
-});
+onChildAdded(eatenFoodRef, snap => eatenFood.add(Number(snap.key)));
+
+// Death orbs — keyed by unique string, use child listeners only
+const deathOrbs = new Map(); // key -> { x, y, r, color }
+const deathOrbsRef = ref(db, 'death_orbs');
+onChildAdded(deathOrbsRef, snap => { deathOrbs.set(snap.key, snap.val()); });
+onChildRemoved(deathOrbsRef, snap => { deathOrbs.delete(snap.key); });
 
 const canvas = document.getElementById('gameCanvas');
 const ctx = canvas.getContext('2d');
@@ -547,16 +260,9 @@ let boosting = false;
 let boostEnergy = 100;
 let alive = false;
 let syncTimer = 0;
+let lbTimer = 0;
 
 const opponents = new Map();
-
-let deathPellets = [];
-const deathPelletsRef = ref(db, 'death_pellets');
-onValue(deathPelletsRef, snap => {
-  deathPellets = [];
-  const data = snap.val();
-  if (data) Object.values(data).forEach(p => deathPellets.push(p));
-});
 
 canvas.addEventListener('mousemove', e => { mouseX = e.clientX; mouseY = e.clientY; });
 canvas.addEventListener('mousedown', () => { boosting = true; });
@@ -583,9 +289,11 @@ function startGame(name, colorIdx) {
   camX = startX; camY = startY;
   boostEnergy = 100;
   alive = true;
+
   const playerRef = ref(db, `players/${playerId}`);
   set(playerRef, { name, colorIdx, x: startX, y: startY, angle: 0, speed: BASE_SPEED, length: 20 });
   onDisconnect(playerRef).remove();
+
   const playersRef = ref(db, 'players');
   onChildAdded(playersRef, snap => {
     if (snap.key === playerId) return;
@@ -617,18 +325,25 @@ function syncPlayer(dt) {
   update(ref(db, `players/${playerId}`), { x: mySnake.x, y: mySnake.y, angle: mySnake.angle, speed: mySnake.speed, length: mySnake.length });
 }
 
+function spawnDeathOrbs(snake) {
+  const col = COLORS[snake.colorIdx].head;
+  const segs = snake.segments;
+  // One orb per segment, capped at MAX_DEATH_ORBS, spread evenly along body
+  const step = Math.max(1, Math.floor(segs.length / MAX_DEATH_ORBS));
+  const orbData = {};
+  for (let i = 0; i < segs.length; i += step) {
+    const key = `${playerId}_${i}`;
+    orbData[key] = { x: Math.round(segs[i].x), y: Math.round(segs[i].y), r: 7, color: col, v: DEATH_ORB_VALUE };
+  }
+  update(deathOrbsRef, orbData);
+}
+
 function die() {
   if (!alive) return;
   alive = false;
-  if (mySnake) {
-    const existing = {};
-    mySnake.segments.forEach((seg, i) => {
-      if (i % 3 === 0) existing[`${playerId}_${i}`] = { x: seg.x, y: seg.y, r: 8, color: COLORS[mySnake.colorIdx].head };
-    });
-    update(ref(db, 'death_pellets'), existing);
-  }
+  if (mySnake) spawnDeathOrbs(mySnake);
   remove(ref(db, `players/${playerId}`));
-  document.getElementById('finalScore').textContent = mySnake ? mySnake.length : 0;
+  document.getElementById('finalScore').textContent = Math.floor(mySnake ? mySnake.length : 0);
   document.getElementById('death-screen').style.display = 'flex';
 }
 
@@ -638,7 +353,7 @@ function checkCollisions() {
   for (const [, opp] of opponents) {
     for (let i = 0; i < opp.segments.length; i++) {
       const dx = hx - opp.segments[i].x, dy = hy - opp.segments[i].y;
-      if (Math.sqrt(dx*dx + dy*dy) < HEAD_RADIUS + BODY_RADIUS) { die(); return; }
+      if (dx*dx + dy*dy < (HEAD_RADIUS + BODY_RADIUS) * (HEAD_RADIUS + BODY_RADIUS)) { die(); return; }
     }
   }
   if (hx < 10 || hx > MAP_W - 10 || hy < 10 || hy > MAP_H - 10) die();
@@ -647,33 +362,42 @@ function checkCollisions() {
 function checkFood() {
   if (!mySnake || !alive) return;
   const hx = mySnake.x, hy = mySnake.y;
+  const eatR2 = (HEAD_RADIUS + 8) * (HEAD_RADIUS + 8);
   let grew = 0;
-  food.forEach(f => {
-    if (f.eaten || eatenFood.has(f.id)) return;
+
+  // Regular food
+  for (let i = 0; i < food.length; i++) {
+    const f = food[i];
+    if (f.eaten || eatenFood.has(f.id)) continue;
     const dx = hx - f.x, dy = hy - f.y;
     if (dx*dx + dy*dy < (HEAD_RADIUS + f.r) * (HEAD_RADIUS + f.r)) {
       f.eaten = true;
       eatenFood.add(f.id);
-      update(ref(db, 'eaten_food'), { [f.id]: 1 });
+      update(eatenFoodRef, { [f.id]: 1 });
       grew += 5;
     }
-  });
-  deathPellets.forEach(p => {
-    const dx = hx - p.x, dy = hy - p.y;
-    if (dx*dx + dy*dy < (HEAD_RADIUS + (p.r||6)) * (HEAD_RADIUS + (p.r||6))) grew += 10;
-  });
+  }
+
+  // Death orbs — eat and immediately delete from Firebase
+  for (const [key, orb] of deathOrbs) {
+    const dx = hx - orb.x, dy = hy - orb.y;
+    if (dx*dx + dy*dy < eatR2) {
+      deathOrbs.delete(key);
+      remove(ref(db, `death_orbs/${key}`));
+      grew += orb.v || DEATH_ORB_VALUE;
+    }
+  }
+
   if (grew > 0) {
     mySnake.length += grew;
-    for (let i = 0; i < grew; i++) {
-      const last = mySnake.segments[mySnake.segments.length - 1];
-      mySnake.segments.push({ ...last });
-    }
+    const last = mySnake.segments[mySnake.segments.length - 1];
+    for (let i = 0; i < grew; i++) mySnake.segments.push({ ...last });
   }
 }
 
 let lastTime = 0;
 function update_game(ts) {
-  const dt = ts - lastTime;
+  const dt = Math.min(ts - lastTime, 50);
   lastTime = ts;
 
   if (alive && mySnake) {
@@ -726,7 +450,9 @@ function update_game(ts) {
     while (opp.segments.length > targetLen + 1) opp.segments.pop();
   }
 
-  updateLeaderboard();
+  lbTimer -= dt;
+  if (lbTimer <= 0) { updateLeaderboard(); lbTimer = 500; }
+
   draw();
   drawMinimap();
   requestAnimationFrame(update_game);
@@ -740,11 +466,7 @@ function updateLeaderboard() {
   }
   entries.sort((a, b) => b.length - a.length);
   document.getElementById('lbList').innerHTML = entries.slice(0, 8).map((e, i) =>
-    `<div class="lb-entry${e.isYou ? ' you' : ''}">
-      <span class="lb-rank">${i+1}</span>
-      <span class="lb-name">${e.name}</span>
-      <span class="lb-score">${Math.floor(e.length)}</span>
-    </div>`
+    `<div class="lb-entry${e.isYou ? ' you' : ''}"><span class="lb-rank">${i+1}</span><span class="lb-name">${e.name}</span><span class="lb-score">${Math.floor(e.length)}</span></div>`
   ).join('');
 }
 
@@ -772,30 +494,31 @@ function draw() {
   ctx.lineWidth = 3;
   ctx.strokeRect(ox, oy, MAP_W, MAP_H);
 
-  food.forEach(f => {
-    if (f.eaten || eatenFood.has(f.id)) return;
+  // Regular food
+  for (let i = 0; i < food.length; i++) {
+    const f = food[i];
+    if (f.eaten || eatenFood.has(f.id)) continue;
     const sx = f.x + ox, sy = f.y + oy;
-    if (sx < -20 || sx > W+20 || sy < -20 || sy > H+20) return;
+    if (sx < -20 || sx > W+20 || sy < -20 || sy > H+20) continue;
     const grd = ctx.createRadialGradient(sx, sy, 0, sx, sy, f.r * 2.5);
     grd.addColorStop(0, f.color + 'cc');
     grd.addColorStop(1, f.color + '00');
-    ctx.beginPath(); ctx.arc(sx, sy, f.r * 2.5, 0, Math.PI*2);
-    ctx.fillStyle = grd; ctx.fill();
-    ctx.beginPath(); ctx.arc(sx, sy, f.r, 0, Math.PI*2);
-    ctx.fillStyle = f.color; ctx.fill();
-  });
+    ctx.beginPath(); ctx.arc(sx, sy, f.r * 2.5, 0, Math.PI*2); ctx.fillStyle = grd; ctx.fill();
+    ctx.beginPath(); ctx.arc(sx, sy, f.r, 0, Math.PI*2); ctx.fillStyle = f.color; ctx.fill();
+  }
 
-  deathPellets.forEach(p => {
-    const sx = p.x + ox, sy = p.y + oy;
-    if (sx < -20 || sx > W+20 || sy < -20 || sy > H+20) return;
-    const grd = ctx.createRadialGradient(sx, sy, 0, sx, sy, (p.r||6) * 3);
-    grd.addColorStop(0, (p.color||'#fff') + 'aa');
-    grd.addColorStop(1, (p.color||'#fff') + '00');
-    ctx.beginPath(); ctx.arc(sx, sy, (p.r||6)*3, 0, Math.PI*2);
-    ctx.fillStyle = grd; ctx.fill();
-    ctx.beginPath(); ctx.arc(sx, sy, p.r||6, 0, Math.PI*2);
-    ctx.fillStyle = p.color||'#fff'; ctx.fill();
-  });
+  // Death orbs
+  for (const [, orb] of deathOrbs) {
+    const sx = orb.x + ox, sy = orb.y + oy;
+    if (sx < -20 || sx > W+20 || sy < -20 || sy > H+20) continue;
+    const r = orb.r || 7;
+    const grd = ctx.createRadialGradient(sx, sy, 0, sx, sy, r * 3);
+    grd.addColorStop(0, orb.color + 'bb');
+    grd.addColorStop(1, orb.color + '00');
+    ctx.beginPath(); ctx.arc(sx, sy, r * 3, 0, Math.PI*2); ctx.fillStyle = grd; ctx.fill();
+    ctx.beginPath(); ctx.arc(sx, sy, r, 0, Math.PI*2); ctx.fillStyle = orb.color; ctx.fill();
+    ctx.beginPath(); ctx.arc(sx - r*0.25, sy - r*0.25, r*0.3, 0, Math.PI*2); ctx.fillStyle = 'rgba(255,255,255,0.5)'; ctx.fill();
+  }
 
   for (const [, opp] of opponents) {
     if (!opp.segments.length) continue;
@@ -821,8 +544,7 @@ function drawSnake(segments, col, name, ox, oy, isMe) {
       const grd = ctx.createRadialGradient(sx, sy, 0, sx, sy, HEAD_RADIUS * 2.5);
       grd.addColorStop(0, col.head + '66');
       grd.addColorStop(1, col.head + '00');
-      ctx.beginPath(); ctx.arc(sx, sy, HEAD_RADIUS * 2.5, 0, Math.PI*2);
-      ctx.fillStyle = grd; ctx.fill();
+      ctx.beginPath(); ctx.arc(sx, sy, HEAD_RADIUS * 2.5, 0, Math.PI*2); ctx.fillStyle = grd; ctx.fill();
     }
 
     ctx.globalAlpha = alpha;
@@ -858,7 +580,6 @@ function drawSnake(segments, col, name, ox, oy, isMe) {
   }
 }
 
-
 const mmCanvas = document.getElementById('minimapCanvas');
 const mmCtx = mmCanvas.getContext('2d');
 const MM_SIZE = 160;
@@ -884,33 +605,19 @@ function drawMinimap() {
   for (const [, opp] of opponents) {
     if (!opp.data) continue;
     const col = COLORS[opp.data.colorIdx ?? 0];
-    const mx = opp.data.x * scaleX;
-    const my = opp.data.y * scaleY;
     mmCtx.beginPath();
-    mmCtx.arc(mx, my, 3, 0, Math.PI * 2);
+    mmCtx.arc(opp.data.x * scaleX, opp.data.y * scaleY, 3, 0, Math.PI * 2);
     mmCtx.fillStyle = col.head;
     mmCtx.fill();
   }
 
   if (mySnake && alive) {
-    const mx = mySnake.x * scaleX;
-    const my = mySnake.y * scaleY;
-    mmCtx.beginPath();
-    mmCtx.arc(mx, my, 4, 0, Math.PI * 2);
-    mmCtx.fillStyle = '#ffffff';
-    mmCtx.fill();
-    mmCtx.beginPath();
-    mmCtx.arc(mx, my, 6, 0, Math.PI * 2);
-    mmCtx.strokeStyle = 'rgba(255,255,255,0.4)';
-    mmCtx.lineWidth = 1.5;
-    mmCtx.stroke();
-
-    const vw = (W / MAP_W) * MM_SIZE;
-    const vh = (H / MAP_H) * MM_SIZE;
-    const vx = ((camX - W/2) / MAP_W) * MM_SIZE;
-    const vy = ((camY - H/2) / MAP_H) * MM_SIZE;
-    mmCtx.strokeStyle = 'rgba(96,165,250,0.25)';
-    mmCtx.lineWidth = 1;
+    const mx = mySnake.x * scaleX, my = mySnake.y * scaleY;
+    mmCtx.beginPath(); mmCtx.arc(mx, my, 4, 0, Math.PI * 2); mmCtx.fillStyle = '#ffffff'; mmCtx.fill();
+    mmCtx.beginPath(); mmCtx.arc(mx, my, 6, 0, Math.PI * 2); mmCtx.strokeStyle = 'rgba(255,255,255,0.4)'; mmCtx.lineWidth = 1.5; mmCtx.stroke();
+    const vw = (W / MAP_W) * MM_SIZE, vh = (H / MAP_H) * MM_SIZE;
+    const vx = ((camX - W/2) / MAP_W) * MM_SIZE, vy = ((camY - H/2) / MAP_H) * MM_SIZE;
+    mmCtx.strokeStyle = 'rgba(96,165,250,0.25)'; mmCtx.lineWidth = 1;
     mmCtx.strokeRect(vx, vy, vw, vh);
   }
 }
@@ -935,8 +642,9 @@ document.getElementById('respawnBtn').addEventListener('click', () => {
   camX = x; camY = y;
   boostEnergy = 100;
   alive = true;
-  set(ref(db, `players/${playerId}`), { name: playerName, colorIdx: playerColorIdx, x, y, angle: 0, speed: BASE_SPEED, length: 20 });
-  onDisconnect(ref(db, `players/${playerId}`)).remove();
+  const playerRef = ref(db, `players/${playerId}`);
+  set(playerRef, { name: playerName, colorIdx: playerColorIdx, x, y, angle: 0, speed: BASE_SPEED, length: 20 });
+  onDisconnect(playerRef).remove();
 });
 </script>
 </body>
