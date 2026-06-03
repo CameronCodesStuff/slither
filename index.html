@@ -371,6 +371,28 @@
   }
 
   @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0.2} }
+
+  #minimap {
+    position: absolute;
+    bottom: 1.2rem; right: 1rem;
+    background: var(--panel);
+    border: 1px solid var(--border);
+    backdrop-filter: blur(10px);
+    padding: 6px;
+  }
+
+  #minimap canvas {
+    display: block;
+    position: static;
+  }
+
+  .minimap-label {
+    font-size: 0.5rem;
+    color: rgba(96,165,250,0.4);
+    letter-spacing: 0.3em;
+    text-align: center;
+    margin-bottom: 4px;
+  }
 </style>
 </head>
 <body>
@@ -408,6 +430,10 @@
     <div class="boost-bar-bg"><div class="boost-bar-fill" id="boostBar"></div></div>
   </div>
   <div id="ping-dot"><div class="dot"></div><span>LIVE</span></div>
+  <div id="minimap">
+    <div class="minimap-label">NEXUS MAP</div>
+    <canvas id="minimapCanvas" width="160" height="160"></canvas>
+  </div>
 </div>
 
 <div id="death-screen">
@@ -702,6 +728,7 @@ function update_game(ts) {
 
   updateLeaderboard();
   draw();
+  drawMinimap();
   requestAnimationFrame(update_game);
 }
 
@@ -828,6 +855,63 @@ function drawSnake(segments, col, name, ox, oy, isMe) {
     ctx.fillText(name, hsx + 1, hsy - HEAD_RADIUS - 7);
     ctx.fillStyle = isMe ? '#ffffff' : col.head;
     ctx.fillText(name, hsx, hsy - HEAD_RADIUS - 8);
+  }
+}
+
+
+const mmCanvas = document.getElementById('minimapCanvas');
+const mmCtx = mmCanvas.getContext('2d');
+const MM_SIZE = 160;
+
+function drawMinimap() {
+  mmCtx.clearRect(0, 0, MM_SIZE, MM_SIZE);
+  mmCtx.fillStyle = 'rgba(3,8,30,0.9)';
+  mmCtx.fillRect(0, 0, MM_SIZE, MM_SIZE);
+
+  const scaleX = MM_SIZE / MAP_W;
+  const scaleY = MM_SIZE / MAP_H;
+
+  mmCtx.strokeStyle = 'rgba(59,130,246,0.15)';
+  mmCtx.lineWidth = 1;
+  const gs = 60 * scaleX;
+  for (let x = 0; x < MM_SIZE; x += gs) { mmCtx.beginPath(); mmCtx.moveTo(x,0); mmCtx.lineTo(x,MM_SIZE); mmCtx.stroke(); }
+  for (let y = 0; y < MM_SIZE; y += gs) { mmCtx.beginPath(); mmCtx.moveTo(0,y); mmCtx.lineTo(MM_SIZE,y); mmCtx.stroke(); }
+
+  mmCtx.strokeStyle = 'rgba(59,130,246,0.5)';
+  mmCtx.lineWidth = 1;
+  mmCtx.strokeRect(0, 0, MM_SIZE, MM_SIZE);
+
+  for (const [, opp] of opponents) {
+    if (!opp.data) continue;
+    const col = COLORS[opp.data.colorIdx ?? 0];
+    const mx = opp.data.x * scaleX;
+    const my = opp.data.y * scaleY;
+    mmCtx.beginPath();
+    mmCtx.arc(mx, my, 3, 0, Math.PI * 2);
+    mmCtx.fillStyle = col.head;
+    mmCtx.fill();
+  }
+
+  if (mySnake && alive) {
+    const mx = mySnake.x * scaleX;
+    const my = mySnake.y * scaleY;
+    mmCtx.beginPath();
+    mmCtx.arc(mx, my, 4, 0, Math.PI * 2);
+    mmCtx.fillStyle = '#ffffff';
+    mmCtx.fill();
+    mmCtx.beginPath();
+    mmCtx.arc(mx, my, 6, 0, Math.PI * 2);
+    mmCtx.strokeStyle = 'rgba(255,255,255,0.4)';
+    mmCtx.lineWidth = 1.5;
+    mmCtx.stroke();
+
+    const vw = (W / MAP_W) * MM_SIZE;
+    const vh = (H / MAP_H) * MM_SIZE;
+    const vx = ((camX - W/2) / MAP_W) * MM_SIZE;
+    const vy = ((camY - H/2) / MAP_H) * MM_SIZE;
+    mmCtx.strokeStyle = 'rgba(96,165,250,0.25)';
+    mmCtx.lineWidth = 1;
+    mmCtx.strokeRect(vx, vy, vw, vh);
   }
 }
 
